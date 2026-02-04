@@ -1,0 +1,32 @@
+# Configuration for Postgres connection
+postgres:
+  name: training
+  user: postgres
+  password: SanJavier2022$
+  host: localhost
+  port: 5432
+# Providing useful data to load the main source query and filters for the process
+summary:
+  sql: get_summary.sql
+  columns: ['orderid', 'orderitemid', 'orderdate', 'updated_at', 
+            'customerid', 'productname', 'category', 'quantity', 
+            'unitprice', 'totalsales', 'inserted_time', 'processed_date']
+  pk: ['orderid', 'orderitemid']
+  date_filter: processed_date
+  pq_name: summary
+  pq_extention: .parquet
+  pq_clean: cleaned
+  date_clean_filter: cleaned_date
+source:
+  folder: source
+  json_geo: location.json
+  pk: locationid
+  columns: ['locationid', 'address','latitude','longitude']
+  API: https://countriesnow.space/api/v0.1/countries
+  API_download: False
+  json_api: countries.json
+export:
+  folder: output
+  filename: summary_geo
+  ext: .csv
+  dbt: /home/jj/Arbeitslos/dbt_training/postgres_training/seeds/
